@@ -28,4 +28,12 @@ export class UsersRepository {
     return this.repository.save(user);
   }
 
+  async findByEmailWithPassword(email: string): Promise<User | null> {
+  return this.repository
+    .createQueryBuilder('user')
+    .addSelect('user.password')
+    .where('user.email = :email', { email })
+    .getOne();
+}
+
 }

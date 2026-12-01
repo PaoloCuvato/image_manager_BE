@@ -42,6 +42,10 @@ export class UsersService {
     return user;
   }
 
+  findByEmailWithPassword(email: string): Promise<User | null> {
+    return this.usersRepository.findByEmailWithPassword(email);
+  }
+
   async create(createUserDto: CreateUserDto) {
     const existingUser = await this.usersRepository.findByEmail(
       createUserDto.email
