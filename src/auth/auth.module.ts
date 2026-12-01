@@ -7,7 +7,7 @@ import { AuthController } from './controller/auth.controller';
 import { JwtStrategy } from './strategies/jwt.strategy';
 
 import { UsersModule } from '../users/users.module';
-
+import { JwtAuthGuard } from './guards/jwt-auth.guard';
 @Module({
   imports: [
     UsersModule,
@@ -21,12 +21,14 @@ import { UsersModule } from '../users/users.module';
   controllers: [
     AuthController
   ],
-  providers: [
+    providers: [
     AuthService,
-    JwtStrategy
-  ],
-  exports: [
-    AuthService
-  ]
+    JwtStrategy,
+    JwtAuthGuard
+    ],
+    exports: [
+    AuthService,
+    JwtAuthGuard
+    ]
 })
 export class AuthModule {}
