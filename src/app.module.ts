@@ -19,7 +19,7 @@ import { MailModule } from './mail/mail.module';
 
     TypeOrmModule.forRoot({
       type: 'sqlite',
-      database: 'image-manager.sqlite',
+      database: process.env.DATABASE_PATH || 'image-manager.sqlite',
       autoLoadEntities: true,
       synchronize: true
     }),
