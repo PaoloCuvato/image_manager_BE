@@ -9,6 +9,7 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { AiModule } from './ai/ai.module';
 import { CustomersModule } from './customers/customers.module';
+import { MailModule } from './mail/mail.module';
 
 @Module({
   imports: [
@@ -26,7 +27,8 @@ import { CustomersModule } from './customers/customers.module';
     UsersModule,
     AuthModule,
     AiModule,
-    CustomersModule
+    CustomersModule,
+    MailModule
   ],
   controllers: [
     AppController
